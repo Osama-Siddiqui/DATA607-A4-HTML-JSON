@@ -1,0 +1,92 @@
+---
+title: "A4: html JSON books"
+author: "Osama Siddiqui"
+format: html
+editor: visual
+---
+
+```{r}
+library(rvest)
+library(jsonlite)
+library(dplyr)
+library(knitr)
+```
+
+**Import HTML data**
+
+```{r}
+html_url <- "https://raw.githubusercontent.com/Osama-Siddiqui/DATA607-A4-HTML-JSON/refs/heads/main/books.html"
+
+html_data <- read_html(html_url) %>%
+  html_table() %>%
+  .[[1]]
+
+kable(html_data)
+```
+
+**Import JSON Data**
+
+```{r}
+json_url <- "https://raw.githubusercontent.com/Osama-Siddiqui/DATA607-A4-HTML-JSON/refs/heads/main/books.json"
+
+json_data <- fromJSON(json_url)
+
+print(json_data)
+```
+
+**Compare the original data**\
+
+```{r}
+str(html_data)
+str(json_data)
+
+identical(html_data, json_data)
+```
+
+### Initial Comparison
+
+Although both files contain the same book information, the initial comparison returned FALSE. Upon examining the structure of both data frames using `str()`, I identified three differences:
+
+- The HTML column names were capitalized, while the JSON column names were lowercase.
+
+- The HTML file stored authors as character strings, while the JSON file stored authors as a list.
+
+- The HTML data was imported as a tibble, while the JSON data was imported as a standard data frame.
+
+These structural differences prevented the two data frames from being identical.
+
+**Data Standardization**
+
+```{r}
+# Standardize column names
+names(html_data) <- tolower(names(html_data))
+
+# Convert JSON author arrays into character strings
+json_data$authors <- sapply(
+  json_data$authors,
+  paste,
+  collapse = ", "
+)
+
+# Convert both objects to standard data frames
+html_data <- as.data.frame(html_data)
+json_data <- as.data.frame(json_data)
+
+# Ensure publication years have the same data type
+html_data$year <- as.integer(html_data$year)
+json_data$year <- as.integer(json_data$year)
+```
+
+**Final Comparison**
+
+```{r}
+identical(html_data, json_data)
+
+all.equal(html_data, json_data)
+```
+
+## Conclusion
+
+After standardizing the column names, converting the JSON authors list into character strings, and converting both objects into standard data frames, both `identical()` and `all.equal()` returned TRUE.
+
+This exercise demonstrated that even though HTML and JSON files can contain the same information, the way the data is structured and imported into R can differ. It also highlighted the importance of examining and standardizing data before using it for downstream analysis.
