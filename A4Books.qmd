@@ -3,7 +3,14 @@ title: "A4: html JSON books"
 author: "Osama Siddiqui"
 format: html
 editor: visual
+execute:
+  warning: false
+  message: false
 ---
+
+**Introduction**
+
+For this assignment, I selected three books related to data science and analytics and manually created an HTML and a JSON file containing their titles, authors, publication years, publishers, and subjects. The objective of this assignment is to explore how the same information can be represented in different file formats and imported into R. I will compare the resulting data frames, identify any structural differences, and perform the necessary transformations to determine whether they are identical.
 
 ```{r}
 library(rvest)
@@ -90,3 +97,7 @@ all.equal(html_data, json_data)
 After standardizing the column names, converting the JSON authors list into character strings, and converting both objects into standard data frames, both `identical()` and `all.equal()` returned TRUE.
 
 This exercise demonstrated that even though HTML and JSON files can contain the same information, the way the data is structured and imported into R can differ. It also highlighted the importance of examining and standardizing data before using it for downstream analysis.
+
+## Acknowledgment
+
+ChatGPT was used to assist with organizing the assignment. The data files were manually created, and the R code was executed and validated by me.
