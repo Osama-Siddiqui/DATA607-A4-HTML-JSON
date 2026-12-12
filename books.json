@@ -1,0 +1,23 @@
+[
+  {
+    "title": "R for Data Science (2nd Edition)",
+    "authors": ["Hadley Wickham", "Mine Çetinkaya-Rundel", "Garrett Grolemund"],
+    "year": 2023,
+    "publisher": "O'Reilly Media",
+    "subject": "R Programming"
+  },
+  {
+    "title": "Python for Data Analysis (3rd Edition)",
+    "authors": ["Wes McKinney"],
+    "year": 2022,
+    "publisher": "O'Reilly Media",
+    "subject": "Python Programming"
+  },
+  {
+    "title": "Storytelling with Data",
+    "authors": ["Cole Nussbaumer Knaflic"],
+    "year": 2015,
+    "publisher": "Wiley",
+    "subject": "Data Visualization"
+  }
+]
